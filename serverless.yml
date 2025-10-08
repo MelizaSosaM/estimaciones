@@ -67,7 +67,7 @@ functions:
 ---
 
 ### **resources**
-  Resources:
+Resources:
     estimacionesTable:
       Type: 'AWS::DynamoDB::Table'
       Properties:
@@ -81,3 +81,4 @@ functions:
         ProvisionedThroughput:
           ReadCapacityUnits: 1
           WriteCapacityUnits: 1
+
