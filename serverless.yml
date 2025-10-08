@@ -8,6 +8,19 @@ provider:
   timeout: 20
   iam:
     role: arn:aws:iam::124963063907:role/LabRole
+    # Políticas adicionales para que Lambda acceda a DynamoDB
+    statements:
+      - Effect: Allow
+        Action:
+          - dynamodb:GetItem
+          - dynamodb:PutItem
+          - dynamodb:UpdateItem
+          - dynamodb:DeleteItem
+          - dynamodb:Query
+          - dynamodb:Scan
+        Resource:
+          - "arn:aws:dynamodb:*:*:table/estimaciones"
+          - "arn:aws:dynamodb:*:*:table/estimaciones/index/*"
 
 functions:
   listar:
@@ -50,3 +63,21 @@ functions:
           method: delete
           cors: true
           integration: lambda
+
+---
+
+### **resources**
+  Resources:
+    estimacionesTable:
+      Type: 'AWS::DynamoDB::Table'
+      Properties:
+        TableName: estimaciones
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
+        ProvisionedThroughput:
+          ReadCapacityUnits: 1
+          WriteCapacityUnits: 1
