@@ -64,12 +64,10 @@ functions:
           cors: true
           integration: lambda
 
----
-
-### **resources**
-Resources:
+resources:
+  Resources:
     estimacionesTable:
-      Type: 'AWS::DynamoDB::Table'
+      Type: "AWS::DynamoDB::Table"
       Properties:
         TableName: estimaciones
         AttributeDefinitions:
@@ -81,4 +79,3 @@ Resources:
         ProvisionedThroughput:
           ReadCapacityUnits: 1
           WriteCapacityUnits: 1
-
